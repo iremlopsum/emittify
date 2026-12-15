@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.1.0
+
+### ✨ Features
+
+- `useListen(event, callback)`: a React hook that calls `callback` on each send without re-rendering the component,
+  for events a component only reacts to, such as DOM writes or imperative APIs. It always calls the latest callback,
+  re-subscribes only when the event name changes, and replays the cached value like `listen()`. The mock has a
+  `useListen` spy.
+
+### ⚠️ Behavior changes
+
+- If a callback throws on the cached value that `listen()` replays, `listen()` no longer throws. The error is re-thrown
+  in a microtask, as `send()` already did, and the listener is still registered. In React, that error no longer
+  reaches an error boundary.
+
+### 📝 Docs
+
+- `clearAll()` also removes the listeners of hooks in mounted components. The README says what each hook does after
+  that.
+- The README shows how to export the hooks by name, so the rules-of-hooks lint rule checks every call.
+
 ## 2.0.0
 
 ### 🧭 Migrating from 1.x
