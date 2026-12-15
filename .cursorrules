@@ -65,6 +65,10 @@ Emittify is a tiny TypeScript event emitter library with first-class TypeScript 
 - Use Emittify for shared/demonstrable state
 - Keep UI-only state (modals, dropdowns) as React state
 - Keep event counters as React state to show emission frequency
+- In motion animations, animate `transform` strings (e.g. `'translateY(24px)'`) and `opacity`, not `x`, `y` or
+  `scale`, so they run on the compositor. An element with such an animation can't also animate `x`, `y` or `scale`,
+  so put hover effects like `HOVER_LIFT` on a child element
+- Don't put `filter: blur()` on animated or large elements; draw soft glows with radial gradients instead
 
 ## Testing Guidelines
 
