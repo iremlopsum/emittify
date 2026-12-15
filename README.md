@@ -434,6 +434,11 @@ emittify.clearAllCache()
 emittify.clearAll()
 ```
 
+That includes the listeners of hooks in components that are still mounted. Those components stop receiving events
+until they remount or their event name changes: `useEventListener()` keeps returning the last value it received, and
+`useListen()` stops calling its callback. Call `clearAll()` when no component using the hooks is mounted, for example
+between tests.
+
 #### `clearDeduplicationCache()`
 
 ```ts
