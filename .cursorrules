@@ -54,9 +54,8 @@ Emittify is a tiny TypeScript event emitter library with first-class TypeScript 
 
 ### React Integration (`src/react/index.ts`)
 - Extend base `Emitter` class
-- Add `useEventListener()` hook that combines `useState` and `useEffect`
-- Return cached values as initial state when available
-- Clean up listeners in `useEffect` return function
+- Add `useEventListener()` hook built on `useSyncExternalStore`, starting from the cached value when available
+- Clear hook listeners when the component unmounts or the event name changes
 - Add `useListen()` hook that calls a callback on each send without re-rendering. It keeps the latest callback in a
   ref updated in `useInsertionEffect`, and subscribes with `listen()` in `useEffect`
 
