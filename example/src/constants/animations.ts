@@ -92,9 +92,10 @@ export const PULSE_SCALE_MOTION = {
   scale: [1, 1.05, 1],
 }
 
+// A transform string rather than `scale`, so the endless loop runs on the compositor instead of in JavaScript
 export const BLOB_BREATHING_MOTION = {
   animate: {
-    scale: [1, 1.2, 1],
+    transform: ['scale(1)', 'scale(1.2)', 'scale(1)'],
     opacity: [0.3, 0.5, 0.3],
   },
 }

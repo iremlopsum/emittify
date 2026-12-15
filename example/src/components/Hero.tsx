@@ -5,26 +5,38 @@ import { Button } from './ui/button'
 
 import { BLOB_BREATHING_MOTION, EASE_INOUT_BREATHING, FADE_UP_MOTION, SPRING_CONFIG } from '../constants/animations'
 
+// Alpha at every 12.5% of the radius: the falloff of a 384px circle under blur(128px). A gradient draws the same
+// glow without a blur filter, which the browser re-renders on every frame of the breathing animation.
+const GLOW_FALLOFF = [67.5, 63.1, 51.2, 35.6, 20.9, 10.2, 4.1, 1.3, 0]
+
+const glow = (color: string) => ({
+  background: `radial-gradient(closest-side, ${GLOW_FALLOFF.map(
+    (alpha, i) => `color-mix(in oklab, ${color} ${alpha}%, transparent) ${i * 12.5}%`,
+  ).join(', ')})`,
+})
+
+// Tailwind's purple-500, cyan-500 and pink-500
+const GLOWS = [
+  { position: 'top-0 left-1/4', color: 'oklch(62.7% 0.265 303.9)', delay: 0 },
+  { position: 'top-1/3 right-1/4', color: 'oklch(71.5% 0.143 215.221)', delay: 1 },
+  { position: 'bottom-1/4 left-1/2', color: 'oklch(65.6% 0.241 354.308)', delay: 2 },
+]
+
 export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
       {/* Animated gradient background */}
       <div className="absolute inset-0 opacity-30">
-        <motion.div
-          className="absolute top-0 left-1/4 w-96 h-96 bg-purple-500 rounded-full blur-[128px]"
-          {...BLOB_BREATHING_MOTION}
-          transition={EASE_INOUT_BREATHING}
-        />
-        <motion.div
-          className="absolute top-1/3 right-1/4 w-96 h-96 bg-cyan-500 rounded-full blur-[128px]"
-          {...BLOB_BREATHING_MOTION}
-          transition={{ ...EASE_INOUT_BREATHING, delay: 1 }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 left-1/2 w-96 h-96 bg-pink-500 rounded-full blur-[128px]"
-          {...BLOB_BREATHING_MOTION}
-          transition={{ ...EASE_INOUT_BREATHING, delay: 2 }}
-        />
+        {GLOWS.map(({ position, color, delay }) => (
+          <motion.div
+            key={position}
+            className={`absolute ${position} w-96 h-96`}
+            {...BLOB_BREATHING_MOTION}
+            transition={{ ...EASE_INOUT_BREATHING, delay }}>
+            {/* The blur spread the glow 320px past the circle, so the gradient covers that area too */}
+            <div className="absolute -inset-80" style={glow(color)} />
+          </motion.div>
+        ))}
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto text-center">
