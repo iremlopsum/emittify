@@ -367,6 +367,8 @@ an event is being sent only receives later sends, and a listener cleared during 
 
 If a listener throws, the other listeners still run and `send()` does not throw. The error is re-thrown asynchronously
 (in a microtask), so it still reaches `window.onerror`, Node's `uncaughtException` and error trackers such as Sentry.
+The same applies when the callback throws on the cached value that `listen()` replays: `listen()` does not throw, and
+the listener is still registered.
 
 If the event is in `cachedEvents` and has a cached value, the callback is called immediately with that value.
 Falsy values such as `0`, `false`, `''` and `null` are replayed like any other value. A cached `undefined` is treated as

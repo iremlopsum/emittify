@@ -860,6 +860,33 @@ describe('Emitter', () => {
       queueMicrotaskSpy.mockRestore()
     })
 
+    it('should re-throw asynchronously and still register when the cached replay throws', () => {
+      interface Events {
+        'test-event': string
+      }
+      const emitter = new Emitter<Events>({ cachedEvents: ['test-event'] })
+      const callback = jest.fn((value: string) => {
+        if (value === 'cached') throw new Error('Replay error')
+      })
+
+      const rethrows: (() => void)[] = []
+      const queueMicrotaskSpy = jest
+        .spyOn(globalThis, 'queueMicrotask')
+        .mockImplementation(task => void rethrows.push(task))
+
+      emitter.send('test-event', 'cached')
+
+      expect(() => emitter.listen('test-event', callback)).not.toThrow()
+      expect(rethrows).toHaveLength(1)
+      expect(rethrows[0]).toThrow('Replay error')
+
+      // The listener was registered despite the failed replay
+      emitter.send('test-event', 'next')
+      expect(callback).toHaveBeenLastCalledWith('next')
+
+      queueMicrotaskSpy.mockRestore()
+    })
+
     it('should handle undefined values', () => {
       interface Events {
         'test-event': string | undefined
