@@ -342,6 +342,17 @@ const PointerReadout = () => {
 Use `useEventListener()` when the value decides what the component renders. Use `useListen()` when the component only
 reacts to the event, for example by writing to the DOM or calling an imperative API.
 
+#### Linting hook calls
+
+The rules-of-hooks check in `eslint-plugin-react-hooks` treats a member call such as `emitter.useListen()` as a hook
+only when the object's name starts with a capital letter, so it doesn't check `emitter.useEventListener()` or
+`emitter.useListen()`. The hooks are bound to the emitter, so you can export them by name and have every call checked:
+
+```ts
+// events-core.ts
+export const { useEventListener, useListen } = emitter
+```
+
 ### 🗂 Methods
 
 #### `send()`
