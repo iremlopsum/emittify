@@ -48,7 +48,7 @@ Emittify is a tiny TypeScript event emitter library with first-class TypeScript 
 
 ### Core Library (`src/index.ts`)
 - Main `Emitter` class with generic type parameter for events
-- Use `Map` data structures for receivers, listeners, cache, and deduplication
+- Use `Map` data structures for listeners, cache, and deduplication
 - Implement comparison strategies (shallow vs deep) for deduplication
 - Return listener objects with `clearListener()` method for cleanup
 
