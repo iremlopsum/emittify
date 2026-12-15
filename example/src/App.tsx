@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 
 import { Hero } from './components/Hero'
 import { Footer } from './components/Footer'
@@ -6,7 +6,6 @@ import { Metrics } from './components/Metrics'
 import { ApiCards } from './components/ApiCards'
 import { CodeSetup } from './components/CodeSetup'
 import GradualBlur from './components/GradualBlur'
-import LiquidEther from './components/LiquidEther'
 import { BeforeAfter } from './components/BeforeAfter'
 import { FeaturesGrid } from './components/FeaturesGrid'
 import { Installation } from './components/Installation'
@@ -17,6 +16,9 @@ import { MouseTrailExample } from './components/examples/MouseTrailExample'
 import { ApiPollingExample } from './components/examples/ApiPollingExample'
 import { ScrollParallaxExample } from './components/examples/ScrollParallaxExample'
 import { SmartNotificationsExample } from './components/examples/SmartNotificationsExample'
+
+// three.js is most of the bundle and only the fluid background uses it, so the page renders without waiting for it
+const LiquidEther = lazy(() => import('./components/LiquidEther'))
 
 export default function App() {
   useEffect(() => {
@@ -56,23 +58,25 @@ export default function App() {
         <Metrics />
         <Footer />
       </div>
-      <LiquidEther
-        colors={['#5227FF', '#FF9FFC', '#B19EEF']}
-        mouseForce={20}
-        cursorSize={100}
-        isViscous={false}
-        viscous={30}
-        iterationsViscous={32}
-        iterationsPoisson={32}
-        resolution={0.25}
-        isBounce={false}
-        autoDemo={true}
-        autoSpeed={0.5}
-        autoIntensity={2.2}
-        takeoverDuration={0.25}
-        autoResumeDelay={3000}
-        autoRampDuration={0.6}
-      />
+      <Suspense fallback={null}>
+        <LiquidEther
+          colors={['#5227FF', '#FF9FFC', '#B19EEF']}
+          mouseForce={20}
+          cursorSize={100}
+          isViscous={false}
+          viscous={30}
+          iterationsViscous={32}
+          iterationsPoisson={32}
+          resolution={0.25}
+          isBounce={false}
+          autoDemo={true}
+          autoSpeed={0.5}
+          autoIntensity={2.2}
+          takeoverDuration={0.25}
+          autoResumeDelay={3000}
+          autoRampDuration={0.6}
+        />
+      </Suspense>
       <GradualBlur
         target="page"
         position="bottom"
