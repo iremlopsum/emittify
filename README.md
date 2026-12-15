@@ -274,7 +274,9 @@ input.addEventListener('input', () => {
 ### 🧪 Mocking in tests
 
 `@iremlopsum/emittify/mock` exports a class with the same methods as the React emitter, each a spy. By default
-`listen()` returns `{ event, clearListener }`, and `getCache()` / `useEventListener()` return the fallback value.
+`listen()` returns `{ event, clearListener }`, `getCache()` / `useEventListener()` return the fallback value, and
+`useListen()` returns nothing. To run a `useListen()` callback in a test, call the one from the latest render:
+`emitter.useListen.mock.lastCall[1](value)`. Earlier calls hold callbacks from earlier renders.
 
 **Jest** — in a [setup file](https://jestjs.io/docs/configuration#setupfiles-array):
 
@@ -313,6 +315,8 @@ import Emittify from '@iremlopsum/emittify/react'
 #### Usage
 
 ```tsx
+import { useRef } from 'react'
+
 // import previously created emitter
 import emitter from '../core/events-core.ts'
 
@@ -322,7 +326,21 @@ const Component = () => {
 
   return <button onClick={() => emitter.send('direct-message-count', 100)}>{count}</button>
 }
+
+const PointerReadout = () => {
+  const latitude = useRef<HTMLSpanElement>(null)
+
+  // Calls the callback on every send without re-rendering the component
+  emitter.useListen('map-pointer', ({ lat }) => {
+    if (latitude.current) latitude.current.textContent = lat.toFixed(6)
+  })
+
+  return <span ref={latitude} />
+}
 ```
+
+Use `useEventListener()` when the value decides what the component renders. Use `useListen()` when the component only
+reacts to the event, for example by writing to the DOM or calling an imperative API.
 
 ### 🗂 Methods
 
@@ -366,6 +384,21 @@ emittify.useEventListener('event-name', initialValue)
 Built on `useSyncExternalStore`, so it is safe under concurrent rendering. Changing the event name behaves like a
 fresh mount: it shows the new event's cached value or `initialValue`, never the previous event's value. Function
 payloads are returned as values. Without `initialValue` the return type includes `undefined`.
+
+#### `useListen()`
+
+```ts
+// Calls the callback with each value sent for the event. Never re-renders the component and returns nothing.
+emittify.useListen('event-name', value => {})
+```
+
+The callback from the latest render is the one that runs, so it sees current props and state. The hook re-subscribes
+only when the event name changes, not when the callback changes. Like `listen()`, it replays the cached value when it
+subscribes: on mount and after the event name changes. In development, `StrictMode` runs effects twice, so the cached
+value is replayed twice on mount.
+
+It subscribes in an effect, as `useEventListener()` does. A value sent before that effect runs, for example from a
+child's mount effect, only arrives if the event is cached.
 
 #### `getCache()`
 
