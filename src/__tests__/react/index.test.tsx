@@ -858,4 +858,161 @@ describe('React Emitter', () => {
       consoleError.mockRestore()
     })
   })
+
+  describe('useListen() Hook', () => {
+    interface Events {
+      'rating-a': number
+      'rating-b': number
+      cleared: number | undefined
+    }
+
+    it('calls the callback on each send without re-rendering', () => {
+      const emitter = new Emitter<Events>()
+      const received: number[] = []
+      let renders = 0
+
+      const TestComponent = () => {
+        renders++
+        emitter.useListen('rating-a', value => received.push(value))
+        return null
+      }
+
+      render(<TestComponent />)
+
+      act(() => {
+        emitter.send('rating-a', 1)
+        emitter.send('rating-a', 2)
+      })
+
+      expect(received).toEqual([1, 2])
+      expect(renders).toBe(1)
+    })
+
+    it('calls the latest callback after a re-render without re-subscribing', () => {
+      const emitter = new Emitter<Events>()
+      const listenSpy = jest.spyOn(emitter, 'listen')
+      const received: string[] = []
+
+      const TestComponent = ({ label }: { label: string }) => {
+        emitter.useListen('rating-a', value => received.push(`${label}:${value}`))
+        return null
+      }
+
+      const { rerender } = render(<TestComponent label="first" />)
+
+      act(() => {
+        emitter.send('rating-a', 1)
+      })
+
+      rerender(<TestComponent label="second" />)
+
+      act(() => {
+        emitter.send('rating-a', 2)
+      })
+
+      expect(received).toEqual(['first:1', 'second:2'])
+      expect(listenSpy).toHaveBeenCalledTimes(1)
+    })
+
+    it('replays the cached value on mount', () => {
+      const emitter = new Emitter<Events>({ cachedEvents: ['rating-a'] })
+      const callback = jest.fn()
+
+      emitter.send('rating-a', 0)
+
+      const TestComponent = () => {
+        emitter.useListen('rating-a', callback)
+        return null
+      }
+
+      render(<TestComponent />)
+
+      expect(callback).toHaveBeenCalledTimes(1)
+      expect(callback).toHaveBeenCalledWith(0)
+    })
+
+    it('does not replay a cached undefined', () => {
+      const emitter = new Emitter<Events>({ cachedEvents: ['cleared'] })
+      const callback = jest.fn()
+
+      emitter.send('cleared', undefined)
+
+      const TestComponent = () => {
+        emitter.useListen('cleared', callback)
+        return null
+      }
+
+      render(<TestComponent />)
+
+      expect(callback).not.toHaveBeenCalled()
+    })
+
+    it('re-subscribes when the key changes and replays the new key cached value', () => {
+      const emitter = new Emitter<Events>({ cachedEvents: ['rating-b'] })
+      const received: number[] = []
+
+      emitter.send('rating-b', 7)
+
+      const TestComponent = ({ eventKey }: { eventKey: 'rating-a' | 'rating-b' }) => {
+        emitter.useListen(eventKey, value => received.push(value))
+        return null
+      }
+
+      const { rerender } = render(<TestComponent eventKey="rating-a" />)
+
+      rerender(<TestComponent eventKey="rating-b" />)
+      expect(received).toEqual([7])
+
+      act(() => {
+        emitter.send('rating-a', 1)
+        emitter.send('rating-b', 2)
+      })
+
+      expect(received).toEqual([7, 2])
+    })
+
+    it('stops calling the callback after unmount', () => {
+      const emitter = new Emitter<Events>()
+      const callback = jest.fn()
+
+      const TestComponent = () => {
+        emitter.useListen('rating-a', callback)
+        return null
+      }
+
+      const { unmount } = render(<TestComponent />)
+
+      unmount()
+
+      act(() => {
+        emitter.send('rating-a', 1)
+      })
+
+      expect(callback).not.toHaveBeenCalled()
+    })
+
+    it("reaches the new callback when a child's layout effect sends during an update", () => {
+      const emitter = new Emitter<Events>()
+      const received: string[] = []
+
+      // Child layout effects run before the parent's, so this fails if the callback ref is updated in a
+      // layout effect instead of an insertion effect
+      const Child = ({ value }: { value: number }) => {
+        React.useLayoutEffect(() => {
+          if (value) emitter.send('rating-a', value)
+        }, [value])
+        return null
+      }
+      const Parent = ({ label, value }: { label: string; value: number }) => {
+        emitter.useListen('rating-a', sent => received.push(`${label}:${sent}`))
+        return <Child value={value} />
+      }
+
+      const { rerender } = render(<Parent label="old" value={0} />)
+
+      rerender(<Parent label="new" value={1} />)
+
+      expect(received).toEqual(['new:1'])
+    })
+  })
 })

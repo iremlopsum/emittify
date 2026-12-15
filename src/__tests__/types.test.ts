@@ -58,4 +58,19 @@ describe('types', () => {
     expectType<Equal<ReturnType<typeof withoutFallback>, number | undefined>>()
     expectType<Equal<ReturnType<typeof withFallback>, number>>()
   })
+
+  it('useListen() passes the event type to the callback and returns void', () => {
+    const emitter = new ReactEmitter<Events>()
+
+    // Not rendered: only the inferred types are checked
+    const listen = () =>
+      emitter.useListen('user', user => {
+        expectType<Equal<typeof user, { name: string }>>()
+      })
+
+    expectType<Equal<ReturnType<typeof listen>, void>>()
+
+    // @ts-expect-error - the callback must accept the event type
+    const wrongCallback = () => emitter.useListen('count', (value: string) => value)
+  })
 })
