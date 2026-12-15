@@ -84,17 +84,26 @@ export function ThemeSyncExample() {
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <motion.div whileHover={HOVER_SCALE_LARGE} transition={SPRING_CONFIG} className={`${current.card} rounded-lg p-4 border`}>
+              <motion.div
+                whileHover={HOVER_SCALE_LARGE}
+                transition={SPRING_CONFIG}
+                className={`${current.card} rounded-lg p-4 border`}>
                 <div className="text-sm opacity-70 mb-2">Component A</div>
                 <div className={`h-12 rounded bg-linear-to-r ${current.accent}`}></div>
               </motion.div>
 
-              <motion.div whileHover={HOVER_SCALE_LARGE} transition={SPRING_CONFIG} className={`${current.card} rounded-lg p-4 border`}>
+              <motion.div
+                whileHover={HOVER_SCALE_LARGE}
+                transition={SPRING_CONFIG}
+                className={`${current.card} rounded-lg p-4 border`}>
                 <div className="text-sm opacity-70 mb-2">Component B</div>
                 <div className={`h-12 rounded bg-linear-to-r ${current.accent}`}></div>
               </motion.div>
 
-              <motion.div whileHover={HOVER_SCALE_LARGE} transition={SPRING_CONFIG} className={`${current.card} rounded-lg p-4 border`}>
+              <motion.div
+                whileHover={HOVER_SCALE_LARGE}
+                transition={SPRING_CONFIG}
+                className={`${current.card} rounded-lg p-4 border`}>
                 <div className="text-sm opacity-70 mb-2">Component C</div>
                 <div className={`h-12 rounded bg-linear-to-r ${current.accent}`}></div>
               </motion.div>

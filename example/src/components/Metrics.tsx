@@ -9,10 +9,7 @@ export function Metrics() {
   return (
     <section className="py-24 px-6">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          {...FADE_UP_VIEW_MOTION}
-          viewport={{ once: true }}
-          transition={{ ...SPRING_CONFIG, duration: 0.6 }}>
+        <motion.div {...FADE_UP_VIEW_MOTION} viewport={{ once: true }} transition={{ ...SPRING_CONFIG, duration: 0.6 }}>
           <h2 className="text-center mb-4">Performance Metrics</h2>
           <p className="text-center text-gray-400 mb-16 max-w-2xl mx-auto">
             Built for production, optimized for developer experience

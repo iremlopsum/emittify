@@ -7,10 +7,7 @@ export function BeforeAfter() {
   return (
     <section className="py-24 px-6 bg-linear-to-b from-[#1a1a2e] to-[#0a0a0f]">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          {...FADE_UP_VIEW_MOTION}
-          viewport={{ once: true }}
-          transition={{ ...SPRING_CONFIG, duration: 0.6 }}>
+        <motion.div {...FADE_UP_VIEW_MOTION} viewport={{ once: true }} transition={{ ...SPRING_CONFIG, duration: 0.6 }}>
           <h2 className="text-center mb-4">Before & After</h2>
           <p className="text-center text-gray-400 mb-16 max-w-2xl mx-auto">
             Say goodbye to prop drilling and context complexity
