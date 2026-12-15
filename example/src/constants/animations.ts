@@ -23,24 +23,27 @@ export const FADE_IN_MOTION = {
   animate: { opacity: 1, y: 0 },
 }
 
+// The fades below animate a `transform` string instead of `x`/`y`, so motion runs them on the compositor rather
+// than writing styles from JavaScript each frame. An element using them can't also animate `x`, `y` or `scale`:
+// an explicit `transform` overrides those, so put such hover effects on a child element.
 export const FADE_UP_MOTION = {
-  initial: { opacity: 0, y: 100 },
-  animate: { opacity: 1, y: 0 },
+  initial: { opacity: 0, transform: 'translateY(24px)' },
+  animate: { opacity: 1, transform: 'translateY(0px)' },
 }
 
 export const FADE_UP_VIEW_MOTION = {
-  initial: { opacity: 0, y: 100 },
-  whileInView: { opacity: 1, y: 0 },
+  initial: { opacity: 0, transform: 'translateY(24px)' },
+  whileInView: { opacity: 1, transform: 'translateY(0px)' },
 }
 
 export const FADE_LEFT_MOTION = {
-  initial: { opacity: 0, x: -100 },
-  whileInView: { opacity: 1, x: 0 },
+  initial: { opacity: 0, transform: 'translateX(-24px)' },
+  whileInView: { opacity: 1, transform: 'translateX(0px)' },
 }
 
 export const FADE_RIGHT_MOTION = {
-  initial: { opacity: 0, x: 100 },
-  whileInView: { opacity: 1, x: 0 },
+  initial: { opacity: 0, transform: 'translateX(24px)' },
+  whileInView: { opacity: 1, transform: 'translateX(0px)' },
 }
 
 export const FADE_ONLY_MOTION = {

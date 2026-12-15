@@ -20,45 +20,53 @@ export function Metrics() {
           <motion.div
             {...FADE_UP_VIEW_MOTION}
             viewport={{ once: true }}
-            transition={{ ...SPRING_CONFIG, duration: 0.6, delay: 0 }}
-            whileHover={HOVER_SCALE_LARGE}
-            className="bg-linear-to-br from-purple-900/30 to-purple-800/20 rounded-xl p-6 border border-purple-500/30 text-center">
-            <Package className="h-8 w-8 mx-auto mb-3 text-purple-400" />
-            <div className="text-3xl mb-2 text-purple-300">~2KB</div>
-            <div className="text-sm text-gray-400">Gzipped Size</div>
+            transition={{ ...SPRING_CONFIG, duration: 0.6, delay: 0 }}>
+            <motion.div
+              whileHover={HOVER_SCALE_LARGE}
+              className="h-full bg-linear-to-br from-purple-900/30 to-purple-800/20 rounded-xl p-6 border border-purple-500/30 text-center">
+              <Package className="h-8 w-8 mx-auto mb-3 text-purple-400" />
+              <div className="text-3xl mb-2 text-purple-300">~2KB</div>
+              <div className="text-sm text-gray-400">Gzipped Size</div>
+            </motion.div>
           </motion.div>
 
           <motion.div
             {...FADE_UP_VIEW_MOTION}
             viewport={{ once: true }}
-            transition={{ ...SPRING_CONFIG, duration: 0.6, delay: 0.1 }}
-            whileHover={HOVER_SCALE_LARGE}
-            className="bg-linear-to-br from-cyan-900/30 to-cyan-800/20 rounded-xl p-6 border border-cyan-500/30 text-center">
-            <Zap className="h-8 w-8 mx-auto mb-3 text-cyan-400" />
-            <div className="text-3xl mb-2 text-cyan-300">{'<1ms'}</div>
-            <div className="text-sm text-gray-400">Event Emission</div>
+            transition={{ ...SPRING_CONFIG, duration: 0.6, delay: 0.1 }}>
+            <motion.div
+              whileHover={HOVER_SCALE_LARGE}
+              className="h-full bg-linear-to-br from-cyan-900/30 to-cyan-800/20 rounded-xl p-6 border border-cyan-500/30 text-center">
+              <Zap className="h-8 w-8 mx-auto mb-3 text-cyan-400" />
+              <div className="text-3xl mb-2 text-cyan-300">{'<1ms'}</div>
+              <div className="text-sm text-gray-400">Event Emission</div>
+            </motion.div>
           </motion.div>
 
           <motion.div
             {...FADE_UP_VIEW_MOTION}
             viewport={{ once: true }}
-            transition={{ ...SPRING_CONFIG, duration: 0.6, delay: 0.2 }}
-            whileHover={HOVER_SCALE_LARGE}
-            className="bg-linear-to-br from-pink-900/30 to-pink-800/20 rounded-xl p-6 border border-pink-500/30 text-center">
-            <Shield className="h-8 w-8 mx-auto mb-3 text-pink-400" />
-            <div className="text-3xl mb-2 text-pink-300">100%</div>
-            <div className="text-sm text-gray-400">Type Safe</div>
+            transition={{ ...SPRING_CONFIG, duration: 0.6, delay: 0.2 }}>
+            <motion.div
+              whileHover={HOVER_SCALE_LARGE}
+              className="h-full bg-linear-to-br from-pink-900/30 to-pink-800/20 rounded-xl p-6 border border-pink-500/30 text-center">
+              <Shield className="h-8 w-8 mx-auto mb-3 text-pink-400" />
+              <div className="text-3xl mb-2 text-pink-300">100%</div>
+              <div className="text-sm text-gray-400">Type Safe</div>
+            </motion.div>
           </motion.div>
 
           <motion.div
             {...FADE_UP_VIEW_MOTION}
             viewport={{ once: true }}
-            transition={{ ...SPRING_CONFIG, duration: 0.6, delay: 0.3 }}
-            whileHover={HOVER_SCALE_LARGE}
-            className="bg-linear-to-br from-green-900/30 to-green-800/20 rounded-xl p-6 border border-green-500/30 text-center">
-            <Star className="h-8 w-8 mx-auto mb-3 text-green-400" />
-            <div className="text-3xl mb-2 text-green-300">Zero</div>
-            <div className="text-sm text-gray-400">Dependencies</div>
+            transition={{ ...SPRING_CONFIG, duration: 0.6, delay: 0.3 }}>
+            <motion.div
+              whileHover={HOVER_SCALE_LARGE}
+              className="h-full bg-linear-to-br from-green-900/30 to-green-800/20 rounded-xl p-6 border border-green-500/30 text-center">
+              <Star className="h-8 w-8 mx-auto mb-3 text-green-400" />
+              <div className="text-3xl mb-2 text-green-300">Zero</div>
+              <div className="text-sm text-gray-400">Dependencies</div>
+            </motion.div>
           </motion.div>
         </div>
 
