@@ -64,7 +64,7 @@ export default function App() {
         viscous={30}
         iterationsViscous={32}
         iterationsPoisson={32}
-        resolution={0.5}
+        resolution={0.25}
         isBounce={false}
         autoDemo={true}
         autoSpeed={0.5}
