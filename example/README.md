@@ -16,7 +16,7 @@ This is a demonstration project showcasing the **Emittify** event emitter librar
 - ✨ **Event Emission**: Send and listen to events across components
 - 💾 **Event Caching**: Cached events provide initial values to new listeners
 - 🎨 **Event Deduplication**: Prevents redundant emissions when values haven't changed
-- ⚛️ **React Hooks**: `useEventListener` hook for reactive state
+- ⚛️ **React Hooks**: `useEventListener` for reactive state, `useListen` for callbacks without re-renders
 - 🎭 **Animations**: Framer Motion animations triggered by events
 - 🌓 **Theme Switching**: Persistent theme preference using cached events
 

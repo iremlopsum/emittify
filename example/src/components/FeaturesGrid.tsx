@@ -32,7 +32,7 @@ const features = [
     icon: Webhook,
     emoji: '🪝',
     title: 'React Hooks',
-    description: 'Built-in useEventListener hook for seamless integration',
+    description: 'useEventListener for values, useListen for callbacks that skip re-renders',
   },
   {
     icon: TestTube,

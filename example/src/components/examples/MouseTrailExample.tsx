@@ -1,15 +1,54 @@
 import { motion } from 'motion/react'
-import { useState, useRef, useEffect } from 'react'
+import { memo, useState, useRef, useEffect } from 'react'
 
 import { ExampleWrapper } from '../ExampleWrapper'
 
 import { exampleEmitter, type Particle } from '../../../events'
 import { PARTICLE_MOTION, EASE_OUT_TRANSITION } from '../../constants/animations'
 
+// Writes the pointer position into the DOM with useListen, so this block doesn't re-render on mouse move.
+// StrictMode renders it twice in development, so the counter shows 2 there and 1 in production.
+const PositionReadout = memo(function PositionReadout() {
+  const renders = useRef(0)
+  const x = useRef<HTMLSpanElement>(null)
+  const y = useRef<HTMLSpanElement>(null)
+
+  renders.current++
+
+  exampleEmitter.useListen('mouse-position', position => {
+    if (x.current) x.current.textContent = position.x.toFixed(0)
+    if (y.current) y.current.textContent = position.y.toFixed(0)
+  })
+
+  return (
+    <div className="bg-[#1e1e2e] rounded-lg p-4 border border-gray-700">
+      <code className="text-sm text-gray-300 whitespace-pre">
+        <span className="text-purple-400">const</span> particles = emitter.
+        <span className="text-cyan-400">useEventListener</span>(
+        <span className="text-green-400">'mouse-particles'</span>, []){'\n'}
+        emitter.<span className="text-cyan-400">useListen</span>(
+        <span className="text-green-400">'mouse-position'</span>, ({'{'} x, y {'}'}) {'=>'} writeToDom(x, y)){'\n'}
+        emitter.<span className="text-cyan-400">send</span>(<span className="text-green-400">'mouse-position'</span>,{' '}
+        {'{'} x:{' '}
+        <span ref={x} className="text-orange-400">
+          0
+        </span>
+        , y:{' '}
+        <span ref={y} className="text-orange-400">
+          0
+        </span>{' '}
+        {'}'}){'\n'}
+        <span className="text-gray-500">
+          {'//'} Renders so far: {renders.current}. useListen updates x and y without re-rendering.
+        </span>
+      </code>
+    </div>
+  )
+})
+
 export function MouseTrailExample() {
-  // Using Emittify hooks to manage particles and position
+  // Using the Emittify hook to manage particles; the position readout below uses useListen
   const particles = exampleEmitter.useEventListener('mouse-particles', [])
-  const position = exampleEmitter.useEventListener('mouse-position', { x: 0, y: 0, timestamp: 0 })
 
   // Keep UI state and counters as React state
   const [eventCount, setEventCount] = useState(0)
@@ -105,19 +144,7 @@ export function MouseTrailExample() {
           })}
         </div>
 
-        <div className="bg-[#1e1e2e] rounded-lg p-4 border border-gray-700">
-          <code className="text-sm text-gray-300 whitespace-pre">
-            <span className="text-purple-400">const</span> particles = emitter.
-            <span className="text-cyan-400">useEventListener</span>(
-            <span className="text-green-400">'mouse-particles'</span>, []){'\n'}
-            <span className="text-purple-400">const</span> position = emitter.
-            <span className="text-cyan-400">useEventListener</span>(
-            <span className="text-green-400">'mouse-position'</span>){'\n'}
-            emitter.<span className="text-cyan-400">send</span>(<span className="text-green-400">'mouse-position'</span>
-            , {'{'} x: <span className="text-orange-400">{position.x.toFixed(0)}</span>, y:{' '}
-            <span className="text-orange-400">{position.y.toFixed(0)}</span> {'}'})
-          </code>
-        </div>
+        <PositionReadout />
       </div>
     </ExampleWrapper>
   )
