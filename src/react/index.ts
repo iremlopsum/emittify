@@ -1,4 +1,4 @@
-import { useCallback, useRef, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useInsertionEffect, useRef, useSyncExternalStore } from 'react'
 
 import BaseEmitter from '../index.js'
 
@@ -37,6 +37,22 @@ class Emitter<
     }
 
     return useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
+  }
+
+  /**
+   * Calls `callback` with each value sent for the event, without re-rendering. Always calls the latest callback,
+   * re-subscribes only when `key` changes, and replays the cached value on subscribe, like `listen()`.
+   */
+  useListen = <K extends keyof EventsType>(key: K, callback: (value: EventsType[K]) => void): void => {
+    const latest = useRef(callback)
+
+    // Not written during render, which React may discard. Insertion effects run before all layout effects,
+    // so a send from a child's layout effect already reaches the new callback.
+    useInsertionEffect(() => {
+      latest.current = callback
+    })
+
+    useEffect(() => this.listen(key, value => latest.current(value)).clearListener, [key])
   }
 }
 

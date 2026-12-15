@@ -11,6 +11,7 @@ declare class EmittifyMock {
   listen: any
   getCache: any
   useEventListener: any
+  useListen: any
   clearAll: any
   clearCache: any
   clearAllCache: any

@@ -24,6 +24,7 @@ class EmittifyMock {
     this.listen = fn(event => ({ event, clearListener: fn() }))
     this.getCache = fn((event, fallbackValue) => fallbackValue)
     this.useEventListener = fn((event, fallbackValue) => fallbackValue)
+    this.useListen = fn()
     this.clearAll = fn()
     this.clearCache = fn()
     this.clearAllCache = fn()

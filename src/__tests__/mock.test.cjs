@@ -253,6 +253,17 @@ describe('EmittifyMock', () => {
       expect(jest.isMockFunction(mockInstance.useEventListener)).toBe(true)
     })
 
+    it('useListen() returns nothing and keeps the callback for the test to call', () => {
+      const mockInstance = new EmittifyMock()
+      const callback = jest.fn()
+
+      expect(mockInstance.useListen('test-event', callback)).toBeUndefined()
+
+      mockInstance.useListen.mock.lastCall[1]('value')
+
+      expect(callback).toHaveBeenCalledWith('value')
+    })
+
     it('accepts the real emitter options in place of a spy factory', () => {
       // Code under test calls `new Emittify(options)`, which reaches the mock's constructor
       const mockInstance = new EmittifyMock({ cachedEvents: ['test-event'] })
