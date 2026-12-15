@@ -1015,4 +1015,34 @@ describe('React Emitter', () => {
       expect(received).toEqual(['new:1'])
     })
   })
+
+  describe('Hooks destructured from the emitter', () => {
+    interface Events {
+      rating: number
+    }
+
+    // The README suggests exporting the hooks by name so the rules-of-hooks lint rule checks their calls
+    it('keep working when called by name', () => {
+      const emitter = new Emitter<Events>({ cachedEvents: ['rating'] })
+      const { useEventListener, useListen } = emitter
+      const received: number[] = []
+
+      emitter.send('rating', 1)
+
+      const TestComponent = () => {
+        const rating = useEventListener('rating', 0)
+        useListen('rating', value => received.push(value))
+        return <div data-testid="rating">{rating}</div>
+      }
+
+      render(<TestComponent />)
+
+      act(() => {
+        emitter.send('rating', 2)
+      })
+
+      expect(screen.getByTestId('rating')).toHaveTextContent('2')
+      expect(received).toEqual([1, 2])
+    })
+  })
 })
