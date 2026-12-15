@@ -20,6 +20,12 @@ const apiMethods = [
     example: "const user = emitter.useEventListener('current-user', null)",
   },
   {
+    name: 'useListen()',
+    signature: 'useListen<K>(event: K, callback: (data: Events[K]) => void)',
+    description: 'React hook that calls a callback on each event without re-rendering',
+    example: "emitter.useListen('map-pointer', ({ lat }) => {...})",
+  },
+  {
     name: 'getCache()',
     signature: 'getCache<K>(event: K): Events[K] | undefined',
     description: 'Retrieve the cached value for an event',
