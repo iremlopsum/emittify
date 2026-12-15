@@ -55,7 +55,10 @@ export function Hero() {
           </div>
 
           {/* Animated code snippet */}
-          <motion.div {...FADE_UP_MOTION} transition={{ ...SPRING_CONFIG, duration: 0.8, delay: 0.3 }} className="max-w-2xl mx-auto">
+          <motion.div
+            {...FADE_UP_MOTION}
+            transition={{ ...SPRING_CONFIG, duration: 0.8, delay: 0.3 }}
+            className="max-w-2xl mx-auto">
             <div className="bg-[#1e1e2e] rounded-lg p-6 border border-gray-800 shadow-2xl">
               <pre className="text-left text-sm overflow-x-auto">
                 <code className="text-gray-300">

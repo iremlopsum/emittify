@@ -19,10 +19,7 @@ export function Installation() {
   return (
     <section className="py-16 px-6">
       <div className="max-w-4xl mx-auto">
-        <motion.div
-          {...FADE_UP_VIEW_MOTION}
-          viewport={{ once: true }}
-          transition={{ ...SPRING_CONFIG, duration: 0.6 }}>
+        <motion.div {...FADE_UP_VIEW_MOTION} viewport={{ once: true }} transition={{ ...SPRING_CONFIG, duration: 0.6 }}>
           <h2 className="text-center mb-8">Installation</h2>
 
           <div className="relative group">

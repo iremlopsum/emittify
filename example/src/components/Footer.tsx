@@ -9,10 +9,7 @@ export function Footer() {
   return (
     <footer className="py-16 px-6 border-t border-gray-800">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          {...FADE_UP_VIEW_MOTION}
-          viewport={{ once: true }}
-          transition={{ ...SPRING_CONFIG, duration: 0.6 }}>
+        <motion.div {...FADE_UP_VIEW_MOTION} viewport={{ once: true }} transition={{ ...SPRING_CONFIG, duration: 0.6 }}>
           {/* Main Content */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
             {/* Brand */}
