@@ -132,9 +132,11 @@ export default function LiquidEther({
       clock: THREE.Clock | null = null
       init(container: HTMLElement) {
         this.container = container
-        this.pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+        // The fluid is soft and full-screen, so a 1x canvas looks the same as a retina one at a quarter of the
+        // pixels. Antialiasing only smooths geometry edges, and this draws one full-screen quad.
+        this.pixelRatio = 1
         this.resize()
-        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+        this.renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true })
         // Always transparent
         this.renderer.autoClear = false
         this.renderer.setClearColor(new THREE.Color(0x000000), 0)
