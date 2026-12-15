@@ -37,7 +37,7 @@
 | `require('@iremlopsum/emittify/mock.js')` / `mock.js` path            | `@iremlopsum/emittify/mock` (file is `mock.cjs`)                                                                                           |
 | Mock needed a global `jest`                                           | Pass a spy factory (`new EmittifyMock(vi.fn)`) or rely on `jest.fn` / a global `vi.fn`                                                     |
 
-### ⚠️ Behaviour changes
+### ⚠️ Behavior changes
 
 - A listener added during a `send()` only receives later sends (previously it also received the current one). A
   listener cleared during a `send()` is not called.
@@ -59,7 +59,7 @@
 
 ## 1.1.0
 
-### ⚠️ Behaviour changes
+### ⚠️ Behavior changes
 
 - **A cached `undefined` now means "no value".** After `send(key, undefined)`, `getCache(key, fallback)` returns
   `fallback` (previously `undefined`), and `listen(key, cb)` does not replay `undefined` to new listeners. Use
