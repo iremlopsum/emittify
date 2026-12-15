@@ -17,6 +17,20 @@ export interface Listener<K> {
 
 type Callback = (params: any) => void
 
+/**
+ * Calls a listener. One failing listener must not stop the others or throw out of send() or listen(), so the error
+ * is re-thrown asynchronously. It still reaches window.onerror, process 'uncaughtException' and error trackers.
+ */
+const notify = (callback: Callback, value: unknown): void => {
+  try {
+    callback(value)
+  } catch (error) {
+    queueMicrotask(() => {
+      throw error
+    })
+  }
+}
+
 const hasOwn = (object: object, key: PropertyKey) => Object.prototype.hasOwnProperty.call(object, key)
 
 /**
@@ -122,15 +136,7 @@ class Emitter<EventsType extends Record<keyof EventsType, EventsType[keyof Event
     for (const subscription of [...subscriptions]) {
       if (!subscriptions.has(subscription)) continue
 
-      try {
-        subscription.callback(params)
-      } catch (error) {
-        // One failing listener must not stop the others. Re-throw asynchronously so the error still
-        // reaches global error handlers (window.onerror, process 'uncaughtException', error trackers)
-        queueMicrotask(() => {
-          throw error
-        })
-      }
+      notify(subscription.callback, params)
     }
   }
 
@@ -139,7 +145,7 @@ class Emitter<EventsType extends Record<keyof EventsType, EventsType[keyof Event
     const cached = this.cachedMessages.get(key) as EventsType[K] | undefined
 
     if (cached !== undefined) {
-      callback(cached)
+      notify(callback, cached)
     }
 
     const subscription = { callback }
